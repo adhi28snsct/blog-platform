@@ -1,10 +1,10 @@
 import axios from 'axios';
 
 const API = axios.create({
-  baseURL: 'http://localhost:5000/api',
+  baseURL: `${import.meta.env.VITE_API_BASE_URL}/api`,
 });
 
-// Request Interceptor: Attaches the JWT token to every outgoing request
+// Request Interceptor: Attach JWT token
 API.interceptors.request.use((req) => {
   const token = localStorage.getItem('token');
   if (token) {
@@ -13,18 +13,13 @@ API.interceptors.request.use((req) => {
   return req;
 });
 
-// Response Interceptor: Handles API errors
+// Response Interceptor: Handle API errors
 API.interceptors.response.use(
-  (response) => {
-    // If the response is successful, just return it
-    return response;
-  },
+  (response) => response,
   (error) => {
-    // Check if the error is a 401 Unauthorized error
     if (error.response && error.response.status === 401) {
       console.error('API Error: 401 Unauthorized. The component will handle the redirect.');
     }
-    // For any error, reject the promise so the calling component's catch block can handle it
     return Promise.reject(error);
   }
 );
