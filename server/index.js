@@ -25,6 +25,12 @@ app.use('/api/posts', postRoutes);      // Post CRUD
 app.use('/api/posts', commentRoutes);   // Comment actions (nested under posts)
 app.use('/api/admin', adminRoutes);     // Admin analytics & moderation
 
+// Health check
+app.get("/", (req, res) => {
+  res.send("Blog API is running 🚀");
+});
+
+
 // ✅ DB connection + server start
 connectDB().then(() => {
   app.listen(process.env.PORT || 5000, () =>
